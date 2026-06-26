@@ -1,314 +1,491 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
+  <style>
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+    }
+ .shop-now {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #fff;
+        font-size: 16px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+    
+    .tooltip {
+        position: absolute;
+        background-color: #333;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 5px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        bottom: 30px; /* Adjust the positioning as needed */
+        left: 50%;
+        transform: translateX(-50%);
+    }
+   .video-anchor:hover .shop-now {
+        opacity: 1;
+      }
+    
+    /* Show the tooltip when hovering over the link */
+    .video-anchor:hover .tooltip {
+        opacity: 1;
+    }
+    
+    video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .video-text {
+        position: absolute;
+        top: 83%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        max-width: 1000px;
+        color: #fff;
+        font-family: 'playball', sans-serif;
+        font-size: calc(var(--font-heading-scale) * 4rem);
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        line-height: 1;
+    }
+    
+    .video-image {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.7;
+      width: 45%;
+      max-width: 800px;
+    }
+    
+    .video-button {
+      position: absolute;
+      top: 90%;
+      left: 49.5%;
+      transform: translateX(-50%);
+      background-color: transparent;
+      color: white;
+      font-size: calc(var(--font-heading-scale) * 1.5rem);
+      padding: 15px 20px;
+      border: 1px solid white;
+      border-radius: 0;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0);
+      text-decoration: none;
+    }
+    
+    .video-button:hover {
+      background-color: transparent;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+      border: 1.8px solid #000000;
+    }
+    
+    /* Mobile styles */
+    @media (max-width: 768px) {
+      .video-image {
+        width: 80%;
+        max-width: none;
+      }
+    
+      .video-button {
+        font-size: calc(var(--font-heading-scale) * .5rem);
+        padding: 5px 10px;
+        border: 1px solid #000000;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0);
+      }
+    
+      .video-button:hover {
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+    
+      .video-text {
+        position: absolute;
+        top: 80%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 85%;
+        max-width: 1000px;
+        color: #fff;
+        font-family: 'ChristmasWish-Calligraphy', sans-serif;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        line-height: 1;
+      }
+    
+      .video-anchor {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 45%;
+        max-width: 800px;
+      }
+    
+  
+    }
+</style>
 
-   
-
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/all.min.css" />
-    <link rel="stylesheet" href="webfonts/" />
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:image" content="Assets/DanNatale.png">
-
-    <title>Dan Natale Portfolio</title>
-</head>
-<!-- todo: add email address
-link or button to resume
-projects include github, and deployed repo
-list technologies used 
-possibly refactor with react for easier use of modals -->
-
-<body>
-
-    <main class="flex-container">
-        <section class="main-content">
-            <header>
-                <h2> Dan Natale</h2>
-                <h4>Digital Marketer, Web Developer & Content Creator</h4>
-            </header>
-            <div class="me">
-                <img src="Assets/Sequence 01.00_00_00_00.Still001.jpg" alt="" class="myimg" />
-            </div>
-            <p class="aboutMe">
-                A jack of all trades, master of all. <br><br>
-
-                I am a full-service digital marketer, web developer, and videographer, focused on creating quality user experiences that lead to increased conversions. <br></br>
-               
-                Other services include email marketing, crm integration, motion graphic animation, and graphic design.  
-                <br><br>
-                Open to video, web design/development, email marketing, and digital marketing projects. Reach out if you want to improve your business's online presence.
-                
-                <div class = "icons">
-                    <a href = "https://github.com/latenightdan"target="_blank"class="fa-brands fa-github"></a>
-                    <a href ="https://www.linkedin.com/in/danielnatale2/"target="_blank"class="fa-brands fa-linkedin"></a>
-                    <a href ="https://vimeo.com/388117268?embedded=true&source=vimeo_logo&owner=107639075"target="_blank"class="fa-brands fa-vimeo"></a>
-                    <!-- <a href ="https://www.facebook.com/dan.natale.9"class="fa-brands fa-facebook"></a> -->
-                    <a href ="mailto:dnatale667@gmail.com"class="fas fa-envelope"></a>
-                </div>
-                
-            </p>
-            <br>
-       
-           
-                </div>
-            
-            
-
-        </section>
-        <aside class="sidebar grow">
-
-        
-            <div class = "technologies"id = "accordionGroup">
-                <h1 class ="grow2"> Web Development</h1>
-                <div> 
-                    <!-- <p class = "overtext" > 
-                        Designs focused on business success. Generate new leads through customer support, SEO, marketing, lead generation, and user engagment.</p> -->
-                        <ul>
-                            <li> 
-                                <div class = "ug">
-                                <div class="card card8">
-                               
-                                <div class="inner">
-                                    <h5 class = "title2"> Single Throw Marketing</h5>
-
-                                    <a class="bum" href="https://www.singlethrow.com/digital-marketing-services/custom-web-development/" target="_blank">Website</a>
-                    
-                                </div>
-                               
-                            
-            
-                            </div>
-                            <p class ="undertext">
-                              
-                                s a web developer at Single Throw Marketing, I was responsible for designing and updating websites for clients such as <a href="https://www.care-one.com/" target="_blank">CareOne Assisted Living</a>, <a href="https://www.davecantingroup.com/" target="_blank">The Dave Cantin Group</a>, <a href="https://www.jagonept.com/" target="_blank">Jag-One Physical Therapy</a>, <a href="https://sallyboys.com/" target="_blank">Sally Boy's Pizza</a>, and <a href="townsquare.net" target="_blank">Town Square Adult Daycare</a> with a key focus on conversion rate optimization. This entailed strategically designing layouts with calls to action, improving site speed, and tracking user behavior through Google Analytics and Clarity. Also responsible for running/designing email marketing campaigns and some graphic design.
-
-                             </p>
-                            </div>
-                        </li>
-                            <li> 
-                                <div class = "ug">
-                                <div class="card card6">
-                               
-                                <div class="inner">
-                                    <h5 class = "title2"> Genesis Key LLC</h5>
-
-                                    <a class="bum" href="https://genesiskeyllc.zohodesk.com/portal/en/kb" target="_blank">Help Center</a>
-                                    <a class="bum" href="https://vimeo.com/user170846146" target="_blank">Vimeo</a>
-                                </div>
-                               
-                            
-            
-                            </div>
-                            <p class ="undertext">
-                              
-                                Developed Help Center CRM, and training videos for cybersecurity startup Genesis Key.  
-                                Using Zoho Desk, I recreated their homepage branding using custom css, html, and javascript. Also produced 
-                                comprehensive video, and text tutorials, that were integrated into their Help Center.
-                               
-
-                             </p>
-                            </div>
-                        </li>
-
-                            <li> 
-                                <div class = "ug">
-                                
-                                <div class="card card5">
-                                
-                                <div class="inner">
-                                    <h5 class = "title2"> Github</h5>
-                                  <a class="bum" href="https://github.com/latenightdan" target="_blank">Portfolio</a>
-                                </div>
-                             
-                            
-            
-                            </div>
-                       
-                            <p class ="undertext">
-                                You can find all of my custom coding projects on my github. I've built full-stack applications
-                                using reactjs, mongodb, mysql, html, javascript, css, and many other technologies. Proficient in 
-                                connecting databases to frontend frameworks, along with stylish designs. 
-                                
-                             </p>
-                            </div>
-                        </li>
-                            <!-- <li> 
-                                
-                                <div class = "ug">
-                                <div class="card cardx">
-                               
-                                <div class="inner">
-                                    <h5 class = "title2"> Myspace 2</h5>
-                                  <a class="bum" href="https://secure-falls-17879.herokuapp.com/">Deployed</a>
-                                  <a class="bum" href="https://github.com/fab1214/MySpace-2">Github</a>
-                                </div>
-                             
-                            
-            
-                            </div>
-                            <p class ="undertext">
-                                Remember Myspace?
-                                
-                             </p>
-                            </div>
-                        </li> -->
-                       
-                        
-                        </ul>
-                    
-            
-                </div>
-                <h1 class ="grow2"> Video Production</h1>
-                <div>
-                    <!-- <p class ="overtext">
-                 
-                    Video offers an excellent way to connect with your target audience. 
-                    I've produced successful video marketing 
-                    campaigns for local and international companies, 
-                    that have increased sales, user engagement, and web traffic. 
-                    Also, won some awards with my documentary about climate change.<span> 😀 
-
-                    </span>
-                </p> -->
-
-                    <ul> 
-                        <li> 
-                            <div class = "ug">
-                    
-                           
-                            <a href="https://vimeo.com/388117268?embedded=true&source=vimeo_logo&owner=107639075" target="_blank" class="card card4">
-                                <div class="inner">
-                                  <h3 class="title3">Demo Reel</h3>
-                                  <time class="subtitle">Assortment of Epic Clips<time>
-                                </div>
-                            </a>
-                           
-                            <p class ="undertext">
-                               Samples from my favorite projects, edited in an exciting way.
-                             </p>
-                        </div>
-                        </li>
-                    <li> 
-                    
-                        <div class = "ug">
-                        <a href="https://www.dannatalefilm.com/" target="_blank" class="card card2">
-                            <div class="inner">
-                              <h3 class="title3">dannatalefilm.com</h3>
-                              <time class="subtitle">Freelance + Personal Projects<time>
-                            </div>
-                        </a>
-                        <p class ="undertext">
-                            Features a mix of commercial, music videos, corporate video, and documentary. 
-                         </p>
+<div class="video-container">
+  <video autoplay loop playsinline muted>
+    <source src="https://cdn.shopify.com/videos/c/o/v/68807badf57748d89f0924ec2360a3ab.mp4">
+  </video>
+  
+  <!-- Anchor tag now wraps the video image -->
+  <a href="https://moodytreefarm.myshopify.com/collections/all" class="video-anchor">
+    <img style="opacity: 90%;" src="https://cdn.shopify.com/s/files/1/0788/6929/9484/files/mtf_logo_white_background2.png?v=1695070892" alt="Video Image" class="video-image video-image-mobile">
+    <div class="shop-now">Shop Now</div> <!-- Added "Shop Now" text here -->
+  </a>
+  
+  <div class="video-text">
+    <strong>A Family Owned and Operated Balsam Fir Christmas Tree Farm in the Adirondack Mountains</strong>
+  </div>
 </div>
 
-                    </li>
 
 
-                    <li>  
-                        <div class = "ug">
-                        <a href="https://www.cvpnj.com/" target="_blank" class="card card3">
-                            <div class="inner">
-                              <h3 class="title3">Custom Video Productions</h3>
-                              <time class="subtitle">Corporate + Design<time>
-                            </div>
-                            
-                        </a>
-                        <p class ="undertext">
-                            As the lead editor, cinematographer, and drone pilot, I was the glue that held CVP together. Produced marketing
-                            materials such as the CVP demo reel, and Vimeo page. Shot and edited videos for SEM Geeks, Festo Didactic, 
-                            International Flavors & Fragrances, Rutgers University, Eli Lily, James Hardie...the list goes on. 
-                         </p>
-                        </div>
 
-                    </li>
-                 
-                </ul>
-                    
-                  
-                  
-            
-                </div>
-                <h1 class ="grow2"> Video Games </h1>
-                <div>
-                  
-                    <ul> 
-                        <li> 
-                <div class = "ug">
-                <div class="card">
-                       
-                    <div class="inner">
-                        <h5 class = "title2"> Honor-Mercy Beer Pong</h5>
-                      <a class="bum" href="https://latenightdan.itch.io/" target="_blank">Deployed</a>
-                      <a class="bum" href="https://www.youtube.com/watch?v=Yk_RUZcOMvo" target="_blank">Trailer</a>
-                      <a class="bum" href="https://github.com/latenightdan/Honor-Mercy-Beer-Pong" target="_blank">Github</a>
-                    
-                    </div>
-                              
-          </div>
-          <p class ="undertext">
+
+<style>
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+  }
+
+  .video-anchor:hover .tooltip {
+      opacity: 1;
+  }
+  
+  video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .video-text {
+      position: absolute;
+      top: 85%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      max-width: 1000px;
+      color: #fff;
+      font-family: 'playball', sans-serif;
+      font-size: calc(var(--font-heading-scale) * 3.5rem);
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      line-height: 1;
+  }
+  
+  .video-image {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.7;
+    width: 45%;
+    max-width: 800px;
+  }
+  
+  .video-button {
+    position: absolute;
+    top: 90%;
+    left: 49.5%;
+    transform: translateX(-50%);
+    background-color: transparent;
+    color: white;
+    font-size: calc(var(--font-heading-scale) * 1.5rem);
+    padding: 15px 20px;
+    border: 1px solid white;
+    border-radius: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0);
+    text-decoration: none;
+  }
+  
+  .video-button:hover {
+    background-color: transparent;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    border: 1.8px solid #000000;
+  }
+  
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    .video-image {
+      width: 80%;
+      max-width: none;
+    }
+  
+    .video-button {
+      font-size: calc(var(--font-heading-scale) * .5rem);
+      padding: 5px 10px;
+      border: 1px solid #000000;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0);
+    }
+  
+    .video-button:hover {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+  
+    .video-text {
+      position: absolute;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85%;
+      max-width: 1000px;
+      color: #fff;
+      font-family: 'ChristmasWish-Calligraphy', sans-serif;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      line-height: 1;
+    }
+  
+    .video-anchor {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 45%;
+      max-width: 800px;
+    }
     
-        During the great pandemic of 2020, I suddenly had a lot more free time on my hands.
-        Never idle, I began my journey into software development. I used Unity,
-        c#, blender, and photoshop to create this game. 
-    
-          </p>
-              </div>
-                  
-              </li>
-              </ul>
-                </div>
+    /* Add this rule to hide the "Shop Now" text on mobile */
+    .video-anchor .shop-now {
+      display: none;
+    }
+  }
+</style>
 
-                <h1 class ="grow2"> Technologies</h1>
-                <div>
-                    <p class ="technologies">
-                        <strong>Design:</strong> Adobe After Effects, Premiere Pro,
-                        Illustrator, Photoshop, Media Encoder, In-Design
-                        <br><br>
-                        <strong>Frontend:</strong> HTML5, CSS, JQuery, Javascript, HandleBars, Bootstrap, ReactJS, Wordpress, Elementor, Github, Zapier
-                        <br><br>
-                        <strong>Backend</strong> MySQL, MongoDB, Express, Node, Webpack, GraphQl, Google Analytics, Microsoft Clarity, Google Tag Manager
-                        <br><br>
-                        <strong>Game Dev:</strong> Unity Engine, C#, Blender 3-D
-                    </p>
-                </div>
-                
-                <h1 class ="grow2"> Resume </h1>
-                <div>
-                    <a href="https://docs.google.com/document/d/1yGpmWcsZbVjS-C2_rTjusVzQD5yuV9ev/edit?usp=sharing&ouid=105709750252678678355&rtpof=true&sd=true"target="_blank"
-                    class="card card7">
-                        <div class="inner">
-                          <h3 class="title3">Resume</h3>
-                          
-                        </div>
-                    </a>
-                </div>
-    </div>
-    
+<div class="video-container">
+<video autoplay loop playsinline muted>
+  <source src="https://cdn.shopify.com/videos/c/o/v/1dc6aa674749434fbd05fd941d395ab7.mp4">
+  
+  <source src="https://cdn.shopify.com/videos/c/o/v/907bda082da54dc2b316dd97065f1306.mp4">
+
+</video>
+
+<!-- Anchor tag now wraps the video image -->
+<a href="https://moodytreefarm.myshopify.com/collections/all" class="video-anchor">
+  <img style="opacity: 90%;" 
+src="https://cdn.shopify.com/s/files/1/0788/6929/9484/files/mtf_logo_white_background2.png?v=1695070892" alt="Video Image" 
+class="video-image video-image-mobile">
+
+  <div class="shop-now">Shop Now</div> <!-- Added "Shop Now" text here -->
+</a>
+
+<div class="video-text">
+  <strong>A Family Owned and Operated Balsam Fir Christmas Tree Farm in the Adirondack Mountains</strong>
 </div>
-        </aside>
-    </main>
-<script>
- $("#accordionGroup").accordion({
-     collapsible: true, active: 'none', heightStyle: "content"
-     
- })
+</div>
 
- 
- 
+.custom-video-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio for the video */
+}
+
+.video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  max-width: 80%;
+  text-align: center;
+  border-radius: 10px;
+  z-index: 1; /* Ensure the text appears on top of the video */
+}
+
+.overlay-text p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333; /* Adjust text color as needed */
+}
 
 
 
-</script>
 
 
 
-</body>
-</html>
+<div class="custom-video-section">
+  <video autoplay loop muted playsinline poster="path-to-fallback-image.jpg">
+    <source src="https://cdn.shopify.com/videos/c/o/v/1dc6aa674749434fbd05fd941d395ab7.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="overlay-text">
+    <p>A Family Owned and Operated Balsam Fir Christmas Tree Farm in the Adirondack Mountains</p>
+  </div>
+</div>
+
+
+
+
+<style>
+  .video-container2 {
+      position: relative;
+      width: 100%;
+      padding-top: 177.77%; /* 9:16 aspect ratio (16 / 9 * 100) */
+  }
+
+  .video-anchor2:hover .tooltip {
+      opacity: 1;
+  }
+
+  .video2 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+  }
+
+  .video-text2 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      max-width: 1000px;
+      color: #fff;
+      font-family: 'playball', sans-serif;
+      font-size: calc(var(--font-heading-scale) * 5rem);
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      line-height: 1;
+  }
+
+  .video-image2 {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.7;
+      width: 70%;
+      max-width: 1200px;
+  }
+
+  .video-button2 {
+      position: absolute;
+      top: 90%;
+      left: 49.5%;
+      transform: translateX(-50%);
+      background-color: transparent;
+      color: white;
+      font-size: calc(var(--font-heading-scale) * 1.5rem);
+      padding: 15px 20px;
+      border: 1px solid white;
+      border-radius: 0;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0);
+      text-decoration: none;
+  }
+
+  .video-button:hover {
+      background-color: transparent;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+      border: 1.8px solid #000000;
+  }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+      .video-image2 {
+          width: 140%;
+          max-width: none;
+      }
+
+      .video-button2 {
+          font-size: calc(var(--font-heading-scale) * 6rem);
+          padding: 5px 10px;
+          border: 1px solid #000000;
+          box-shadow: 0 1px 1px rgba(0, 0, 0, 0);
+      }
+
+      .video-button2:hover {
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .video-text2 {
+          position: absolute;
+          top: 67%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 70%;
+          max-width: 1000px;
+          color: #fff;
+          font-family: 'ChristmasWish-Calligraphy', sans-serif;
+          font-size: 40px;
+          font-weight: bold;
+          text-align: center;
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+          line-height: 1;
+      }
+
+      .video-anchor2 {
+          position: absolute;
+          top: 40%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 45%;
+          max-width: 800px;
+      }
+
+      /* Add this rule to hide the "Shop Now" text on mobile */
+      .video-anchor2 .shop-now2 {
+          display: none;
+      }
+  }
+
+</style>
+
+<div class="video-container2">
+  <video autoplay loop playsinline muted>
+      <source src="https://cdn.shopify.com/videos/c/o/v/1dc6aa674749434fbd05fd941d395ab7.mp4">
+  </video>
+
+  <!-- Anchor tag now wraps the video image -->
+  <a href="https://moodytreefarm.myshopify.com/collections/all" class="video-anchor2">
+      <img style="opacity: 90%;" src="https://cdn.shopify.com/s/files/1/0788/6929/9484/files/mtf_logo_white_background2.png?v=1695070892" alt="Video Image"
+          class="video-image2 video-image-mobile2">
+
+      <div class="shop-now2">Shop Now</div> <!-- Added "Shop Now" text here -->
+  </a>
+
+  <div class="video-text2">
+      <strong>A Family Owned and Operated Balsam Fir Christmas Tree Farm in the Adirondack Mountains</strong>
+  </div>
+</div>
